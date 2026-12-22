@@ -108,7 +108,8 @@ for(let i=0;i<3;i++){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.1+i*.35,.006,5,100),new THREE.MeshBasicMaterial({color:0xd6ad67,transparent:true,opacity:.18-i*.035}));
  ring.position.set(5.3,-.5,-2-i*.4);ring.rotation.x=.8+i*.35;ring.rotation.y=i*.6;group.add(ring);rings.push(ring);
 }
-let pointerX=0,pointerY=0,scrollY=0;\nconst floatingDishes=[...document.querySelectorAll('.dish-float')];\naddEventListener('scroll',()=>{scrollY=window.scrollY;floatingDishes.forEach((el,i)=>{const factor=[-.19,-.12,-.24,-.16][i];el.style.transform=`translate3d(0,${scrollY*factor}px,0) rotate(${Math.sin(scrollY*.002+i)*7}deg)`;});},{passive:true});
+let pointerX=0,pointerY=0,scrollY=0;
+const floatingDishes=[...document.querySelectorAll('.dish-float')];\naddEventListener('scroll',()=>{scrollY=window.scrollY;floatingDishes.forEach((el,i)=>{const factor=[-.19,-.12,-.24,-.16][i];el.style.transform=`translate3d(0,${scrollY*factor}px,0) rotate(${Math.sin(scrollY*.002+i)*7}deg)`;});},{passive:true});
 addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;});
 
 function animate(t){
